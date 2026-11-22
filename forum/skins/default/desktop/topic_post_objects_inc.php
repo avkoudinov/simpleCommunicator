@@ -303,6 +303,14 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
      <td>
       <label for="is_adult"><?php echo_html(text("MarkMessageAdult")); ?></label>
      </td>
+     <td>
+      <span class="clipboard_format_label"><?php echo_html(text("ClipboardFormats")); ?></span>
+      <span class="clipboard_format_options">
+       <label><input type="radio" name="paste_format" value="text" checked> <?php echo_html(text("ClipboardFormatText")); ?></label>
+       <label><input type="radio" name="paste_format" value="html"> <?php echo_html(text("ClipboardFormatHtml")); ?></label>
+       <label><input type="radio" name="paste_format" value="image"> <?php echo_html(text("ClipboardFormatImage")); ?></label>
+      </span>
+     </td>
    </tr>
    </table>
 </td>
