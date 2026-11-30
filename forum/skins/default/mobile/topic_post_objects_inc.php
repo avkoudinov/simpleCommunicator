@@ -185,7 +185,7 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
 <div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" onclick="return insert_tag('[anim]','[/anim]', 0)" tabindex="-1">ANIM</button></div>
 <div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" onclick="return insert_tag('[url=]','[/url]', 0)" tabindex="-1">URL</button></div>
 
-<div class="toolbar_button_wrapper" style="float:right;margin-right: 0px;"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center; background-size: 70% 70%;" onclick="return paste_text()" tabindex="-1">&nbsp;</button></div>
+<div class="toolbar_button_wrapper" style="float:right;margin-right: 0px;"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center; background-size: 70% 70%;" onclick="return paste_text(this)" tabindex="-1">&nbsp;</button></div>
 </td>
 </tr>
 
@@ -290,7 +290,7 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
    <table class="checkbox_table">
    <tr>
      <td>
-      <input type="checkbox" id="is_thematic" name="is_thematic" tabindex="-1" onchange="check_thematic();"> 
+      <input type="checkbox" id="is_thematic" name="is_thematic" tabindex="-1" onchange="check_thematic();">
      </td>
      <td>
       <label for="is_thematic"><?php echo_html(text("MessageIsThematic")); ?></label>
@@ -305,12 +305,20 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
    <table class="checkbox_table">
    <tr>
      <td>
-      <input type="checkbox" id="is_adult" name="is_adult" tabindex="-1"> 
+      <input type="checkbox" id="is_adult" name="is_adult" tabindex="-1">
      </td>
      <td>
       <label for="is_adult"><?php echo_html(text("MarkMessageAdult")); ?></label>
      </td>
    </tr>
+            <tr>
+                <td>
+                    <input type="checkbox" id="take_from_clipboard" name="take_from_clipboard" tabindex="-1">
+                </td>
+                <td>
+                    <label for="take_from_clipboard"><?php echo_html(text("TakeFromClipboard")); ?></label>
+                </td>
+            </tr>
    </table>
 </td>
 </tr>
@@ -333,7 +341,7 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
 </div>
 </div>
 
-<?php 
+<?php
 $stringent_rules_hidden = "display: none;";
 if(!empty($forum_data["stringent_rules"]))
 {
@@ -362,7 +370,7 @@ if(!empty($forum_data["stringent_rules"]))
 <table class="aux_table" style="width:100%">
 <tr>
 <td>
-<input type="file" style="display: block" multiple="" data-placeholder="<?php echo_html(text("AddAttachment")); ?>" id="attachment" name="attachment" onchange="resizeFileInputControl(this);"> 
+<input type="file" style="display: block" multiple="" data-placeholder="<?php echo_html(text("AddAttachment")); ?>" id="attachment" name="attachment" onchange="resizeFileInputControl(this);">
 </td>
 <td style="width:0%">
 <div class="del_attachment_button" id="del_attachment_button" title="<?php echo_html(text("Delete")); ?>" onclick="delete_attachment_file('');"></div>
@@ -381,7 +389,7 @@ if(!empty($forum_data["stringent_rules"]))
 <table class="aux_table" style="width:100%">
 <tr>
 <td>
-<input type="file" style="display: block" multiple="" data-placeholder="<?php echo_html(text("AddAttachment")); ?>" id="attachment<?php echo $i; ?>" name="attachment<?php echo $i; ?>" onchange="resizeFileInputControl(this);"> 
+<input type="file" style="display: block" multiple="" data-placeholder="<?php echo_html(text("AddAttachment")); ?>" id="attachment<?php echo $i; ?>" name="attachment<?php echo $i; ?>" onchange="resizeFileInputControl(this);">
 </td>
 <td style="width:0%">
 <div class="del_attachment_button" id="del_attachment_button<?php echo $i; ?>" title="<?php echo_html(text("Delete")); ?>" onclick="delete_attachment_file('<?php echo $i; ?>');"></div>

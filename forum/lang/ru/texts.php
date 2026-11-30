@@ -1415,19 +1415,19 @@ $GLOBALS['DEF_TEXTS']['ru']['PrivacyPolicyShort'] = 'Полит. конфиде�
 $GLOBALS['DEF_TEXTS']['ru']['Maintenance'] = 'Техническое обслуживание';
 $GLOBALS['DEF_TEXTS']['ru']['MaintenanceLink'] = 'Подробнее';
 $GLOBALS['DEF_TEXTS']['ru']['MaintenanceComment'] = 'Форум на обслуживании предположительно до %s
-            (временная зона: %s).';
+                (временная зона: %s).';
 $GLOBALS['DEF_TEXTS']['ru']['MaintenanceNotification'] = 'Форум будет на техническом обслуживании предположительно
 
-            с %s до %s
-            временная зона: %s
+                с %s до %s
+                временная зона: %s
 
-            В этот период могут быть недоступны отдельные функции или весь форум!';
+                В этот период могут быть недоступны отдельные функции или весь форум!';
 $GLOBALS['DEF_TEXTS']['ru']['BackupNotification'] = 'ВНИМАНИЕ! В период
 
-            с %s до %s
-            временная зона: %s
+                с %s до %s
+                временная зона: %s
 
-            выполняются работы по резервному копированию, поэтому возможно снижение скорости работы форума!';
+                выполняются работы по резервному копированию, поэтому возможно снижение скорости работы форума!';
 $GLOBALS['DEF_TEXTS']['ru']['CreationLoading'] = 'созд. / загр.';
 $GLOBALS['DEF_TEXTS']['ru']['ErrMessageDoesNotExist'] = 'Сообщение с таким идентификатором (%s) не существует!';
 $GLOBALS['DEF_TEXTS']['ru']['EnterPassword'] = 'Ввести пароль для входа';
@@ -1681,4 +1681,7 @@ $GLOBALS['DEF_TEXTS']['ru']['BrowserCheckExpired'] = 'Ссылка провер�
 $GLOBALS['DEF_TEXTS']['ru']['BrowserCheckCaptchaEnterText'] = 'Введите код с картинки';
 $GLOBALS['DEF_TEXTS']['ru']['BrowserCheckCaptchaError'] = 'Код введён неверно, попробуйте ещё раз.';
 $GLOBALS['DEF_TEXTS']['ru']['BrowserCheckCaptchaTryAgain'] = 'Начните заново';
+$GLOBALS['DEF_TEXTS']['ru']['TakeFromClipboard'] = 'Взять текст из буфера обмена';
+$GLOBALS['DEF_TEXTS']['ru']['TakeFromClipboardWarning'] = 'Программное взятие текста из буфера обмена запрещено политикой вашего браузера!';
+$GLOBALS['DEF_TEXTS']['ru']['PastePlainText'] = 'Простой текст';
 ?>
