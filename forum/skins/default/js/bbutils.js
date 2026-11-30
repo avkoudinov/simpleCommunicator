@@ -285,30 +285,37 @@ function md_pad(text, width) {
     return text + md_repeat(" ", pad);
 } // md_pad
 //----------------------------------------------------------------------
-function md_table(table) {
-    var thead = table.getElementsByTagName('thead')[0];
-    var tbody = table.getElementsByTagName('tbody')[0];
-
+function md_table(table)
+{
     var header_cells = [];
-    if (thead) {
-        var ths = thead.getElementsByTagName('th');
-        for (var i = 0; i < ths.length; i++) header_cells.push(md_inline(ths[i]).trim());
-    }
-
     var rows = [];
-    if (tbody) {
-        var trs = tbody.getElementsByTagName('tr');
-        for (var r = 0; r < trs.length; r++) {
-            var tds = trs[r].getElementsByTagName('td');
-            var cells = [];
-            for (var c = 0; c < tds.length; c++) cells.push(md_inline(tds[c]).trim());
+    var col_count = 0;
+
+    for (var i = 0; i < table.rows.length; i++) {
+        var row = table.rows[i];
+        var cells = [];
+        var allHeaderCells = row.cells.length > 0;
+
+        for (var j = 0; j < row.cells.length; j++) {
+            var cell = row.cells[j];
+            allHeaderCells = allHeaderCells && cell.nodeName === 'TH';
+
+            cells.push(md_inline(cell).trim().replace(/\|/g, '\\|').replace(/\n/g, ' '));
+        }
+
+        col_count = Math.max(col_count, cells.length);
+
+        // Clipboard tables can have a header row without an explicit THEAD.
+        if (i === 0 && (row.parentNode === table.tHead || allHeaderCells)) {
+            header_cells = cells;
+        } else {
             rows.push(cells);
         }
     }
 
-    var col_count = header_cells.length;
-    if (col_count == 0 && rows.length > 0) col_count = rows[0].length;
-    if (col_count == 0) return "";
+    if (col_count === 0) {
+        return '';
+    }
 
     var widths = [];
     for (var c = 0; c < col_count; c++) {
@@ -348,118 +355,112 @@ function md_blockquote(bq) {
     return out.join("\n");
 } // md_blockquote
 //----------------------------------------------------------------------
-function md_code_block(wrapper) {
-    var lang = wrapper.getAttribute('data-code');
-    if (!lang || lang == 'plaintext' || lang == 'nohighlight') lang = '';
+function md_code_block(wrapper)
+{
+    var code = wrapper.querySelector('code');
+    var lang = wrapper.getAttribute('data-code') || '';
 
-    var body = "";
-    var codes = wrapper.getElementsByTagName('code');
-
-    if (codes.length > 0) {
-        var code_html = codes[0].innerHTML;
-        code_html = code_html.replace(/<span class="hljs-[^"]+">/g, "");
-        code_html = code_html.replace(/<\/span>/g, "");
-
-        body = Forum.decode_html(code_html);
+    if (!lang && code) {
+        var languageClass = /(?:^|\s)language-([\w+-]+)/.exec(code.className);
+        lang = code.getAttribute('data-code') || (languageClass ? languageClass[1] : '');
     }
 
-    return "```" + lang + "\n" + body + "\n```";
+    if (lang === 'plaintext' || lang === 'nohighlight') {
+        lang = '';
+    }
+
+    var body = code ? code.textContent : wrapper.textContent;
+    var fenceLength = (body.match(/`{3,}/g) || []).reduce(function (length, run) {
+        return Math.max(length, run.length + 1);
+    }, 3);
+    var fence = md_repeat('`', fenceLength);
+    var lineBreak = /\n$/.test(body) ? '' : '\n';
+
+    return fence + lang + '\n' + body + lineBreak + fence;
 } // md_code_block
 //----------------------------------------------------------------------
-// Renders the block-level content of a container node.
-function md_block(container) {
+// Renders block elements and keeps consecutive inline nodes in the same paragraph.
+function md_block(container)
+{
     var blocks = [];
+    var inline = '';
 
     for (var i = 0; i < container.childNodes.length; i++) {
         var n = container.childNodes[i];
+        var block;
 
         switch (n.nodeName) {
-            case '#text':
-                if (n.textContent.trim() != '') blocks.push(n.textContent.trim());
-                break;
-
-            case '#comment':
-                break;
-
             case 'P':
-                blocks.push(md_inline(n));
+                block = md_inline(n);
                 break;
 
             case 'H1':
-                blocks.push("# " + md_inline(n));
-                break;
-
             case 'H2':
-                blocks.push("## " + md_inline(n));
-                break;
-
             case 'H3':
-                blocks.push("### " + md_inline(n));
-                break;
-
             case 'H4':
-                blocks.push("#### " + md_inline(n));
-                break;
-
             case 'H5':
-                blocks.push("##### " + md_inline(n));
-                break;
-
             case 'H6':
-                blocks.push("###### " + md_inline(n));
+                block = md_repeat('#', Number(n.nodeName[1])) + ' ' + md_inline(n);
                 break;
 
             case 'HR':
-                blocks.push("---");
+                block = '---';
                 break;
 
             case 'UL':
-                blocks.push(md_list(n, 'ul', 0));
-                break;
-
             case 'OL':
-                blocks.push(md_list(n, 'ol', 0));
+                block = md_list(n, n.nodeName.toLowerCase(), 0);
                 break;
 
             case 'TABLE':
-                blocks.push(md_table(n));
+                block = md_table(n);
                 break;
 
             case 'BLOCKQUOTE':
-                blocks.push(md_blockquote(n));
+                block = md_blockquote(n);
                 break;
 
+            case 'ARTICLE':
+            case 'SECTION':
+            case 'MAIN':
+            case 'HEADER':
+            case 'FOOTER':
+            case 'FIGURE':
+            case 'FIGCAPTION':
             case 'DIV':
-                if (n.classList.contains('code_wrapper')) {
-                    blocks.push(md_code_block(n));
-                } else {
-                    var inner = md_block(n);
-                    if (inner != '') blocks.push(inner);
-                }
+                block = n.classList.contains('code_wrapper') ? md_code_block(n) : md_block(n);
                 break;
 
             case 'PRE':
-                var codes = n.getElementsByTagName('code');
-                if (codes.length > 0) blocks.push(md_code_block(n));
+                block = md_code_block(n);
                 break;
 
             default:
-                var text = md_inline(n);
-                if (text.trim() != '') blocks.push(text);
+                inline += md_inline_node(n);
+                continue;
         }
+
+        if (inline.trim() !== '') {
+            blocks.push(inline.trim());
+        }
+
+        if (block.trim() !== '') {
+            blocks.push(block);
+        }
+
+        inline = '';
     }
 
-    return blocks.join("\n\n");
+    if (inline.trim() !== '') {
+        blocks.push(inline.trim());
+    }
+
+    return blocks.join('\n\n');
 } // md_block
 //----------------------------------------------------------------------
-function convert_markdown_html_to_bbcode(markdown) {
-    var markdown_bb_code = md_block(markdown);
-
-    // collapse accidental multiple blank lines and trim the ends
-    markdown_bb_code = markdown_bb_code.replace(/\n{3,}/g, "\n\n");
-    markdown_bb_code = markdown_bb_code.replace(/^\s+|\s+$/g, "");
-
-    return markdown_bb_code;
+function convert_markdown_html_to_bbcode(markdown)
+{
+    return md_block(markdown).trim();
 } // convert_markdown_html_to_bbcode
 //----------------------------------------------------------------------
 function convert_code_to_bbcode(code, quote_level) {

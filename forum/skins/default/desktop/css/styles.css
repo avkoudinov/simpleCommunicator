@@ -4273,9 +4273,13 @@ a.user_appeal:hover
   font-weight: bold;
 }
 
-.citation_dialog
+#citation_dialog
 {
   display: none;
+}
+
+.citation_dialog
+{
   width: 140px;
   top: 0px;
   left: 0px;
@@ -4291,6 +4295,17 @@ a.user_appeal:hover
 .moderator_post_more_actions.citation_dialog a:hover
 {
   background-color: inherit;
+}
+
+#clipboard_paste_dialog:focus,
+#clipboard_paste_dialog a:focus
+{
+    outline: none;
+}
+
+#clipboard_paste_dialog a:focus
+{
+    background-color: #dddddd;
 }
 
 .update_info
