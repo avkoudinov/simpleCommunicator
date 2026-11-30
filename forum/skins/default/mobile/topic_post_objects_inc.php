@@ -185,7 +185,7 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
 <div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" onclick="return insert_tag('[anim]','[/anim]', 0)" tabindex="-1">ANIM</button></div>
 <div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" onclick="return insert_tag('[url=]','[/url]', 0)" tabindex="-1">URL</button></div>
 
-<div class="toolbar_button_wrapper" style="float:right;margin-right: 0px;"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center; background-size: 70% 70%;" onclick="return paste_text()" tabindex="-1">&nbsp;</button></div>
+<div class="toolbar_button_wrapper" style="float:right;margin-right: 0px;"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center; background-size: 70% 70%;" onclick="return paste_text(this)" tabindex="-1">&nbsp;</button></div>
 </td>
 </tr>
 
@@ -312,6 +312,14 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
       <label for="is_adult"><?php echo_html(text("MarkMessageAdult")); ?></label>
      </td>
    </tr>
+            <tr>
+                <td>
+                    <input type="checkbox" id="take_from_clipboard" name="take_from_clipboard" tabindex="-1">
+                </td>
+                <td>
+                    <label for="take_from_clipboard"><?php echo_html(text("TakeFromClipboard")); ?></label>
+                </td>
+            </tr>
    </table>
 </td>
 </tr>

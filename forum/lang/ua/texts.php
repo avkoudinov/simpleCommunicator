@@ -1413,19 +1413,19 @@ $GLOBALS['DEF_TEXTS']['ua']['PrivacyPolicyShort'] = 'Політ. конфід.';
 $GLOBALS['DEF_TEXTS']['ua']['Maintenance'] = 'Технічне обслуговування';
 $GLOBALS['DEF_TEXTS']['ua']['MaintenanceLink'] = 'Детальніше';
 $GLOBALS['DEF_TEXTS']['ua']['MaintenanceComment'] = 'Форум на обслуговуванні імовірно до %s
-            (часова зона: %s).';
+                (часова зона: %s).';
 $GLOBALS['DEF_TEXTS']['ua']['MaintenanceNotification'] = 'Форум буде на технічному обслуговуванні імовірно
 
-            з %s до %s
-            часова зона: %s
+                з %s до %s
+                часова зона: %s
 
-            У цей період можуть бути недоступні окремі функції або весь форум!';
+                У цей період можуть бути недоступні окремі функції або весь форум!';
 $GLOBALS['DEF_TEXTS']['ua']['BackupNotification'] = 'УВАГА! В період
 
-             з %s до %s
-             часова зона: %s
+                з %s до %s
+                часова зона: %s
 
-             виконуються роботи щодо створення резервної копії, тому можливе зниження швидкості роботи форуму!';
+                виконуються роботи щодо створення резервної копії, тому можливе зниження швидкості роботи форуму!';
 $GLOBALS['DEF_TEXTS']['ua']['CreationLoading'] = 'створ. / зав.';
 $GLOBALS['DEF_TEXTS']['ua']['ErrMessageDoesNotExist'] = 'Повідомлення з таким ідентифікатором (%s) не існує!';
 $GLOBALS['DEF_TEXTS']['ua']['EnterPassword'] = 'Ввести пароль для входу';
@@ -1679,4 +1679,7 @@ $GLOBALS['DEF_TEXTS']['ua']['BrowserCheckExpired'] = 'Посилання пер�
 $GLOBALS['DEF_TEXTS']['ua']['BrowserCheckCaptchaEnterText'] = 'Введіть код з картинки';
 $GLOBALS['DEF_TEXTS']['ua']['BrowserCheckCaptchaError'] = 'Код введено невірно, спробуйте ще раз.';
 $GLOBALS['DEF_TEXTS']['ua']['BrowserCheckCaptchaTryAgain'] = 'Почніть наново';
+$GLOBALS['DEF_TEXTS']['ua']['TakeFromClipboard'] = 'Взяти текст із буфера обміну';
+$GLOBALS['DEF_TEXTS']['ua']['TakeFromClipboardWarning'] = 'Програмне взяття тексту з буфера обміну заборонено політикою вашого браузера!';
+$GLOBALS['DEF_TEXTS']['ua']['PastePlainText'] = 'Звичайний текст';
 ?>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document>
     <interface_languages>
-        <language id="en"/>
-        <language id="de"/>
-        <language id="ru"/>
-        <language id="ua"/>
+        <language id="en" />
+        <language id="de" />
+        <language id="ru" />
+        <language id="ua" />
     </interface_languages>
 
     <texts>
@@ -400,10 +400,10 @@
             <ua>Шукати</ua>
         </text>
 
-            <en>Turn off personal appeals</en>
-            <de>Persönliche Ansprachen abschalten</de>
-            <ru>Отключить персональные обращения</ru>
-            <ua>Відключити персональні звернення</ua>
+        <en>Turn off personal appeals</en>
+        <de>Persönliche Ansprachen abschalten</de>
+        <ru>Отключить персональные обращения</ru>
+        <ua>Відключити персональні звернення</ua>
 
         <text id="ErrTooManyAppeals">
             <en>Only up to %s users can be appealed in one message!</en>
@@ -1156,12 +1156,12 @@
             <ua>d.m.Y</ua>
         </text>
 
-      <text id="ErrWrongDateFormat">
-        <en>Wrong date or time format! The date should be input in the format "%s".</en>
-        <de>Falsches Datums- bzw. Zeitsformat! Das Datum muss im Format "%s" eingegeben werden.</de>
-        <ru>Неправильный формат или значение даты или времени! Дату необходимо ввести в формате "%s".</ru>
-        <ua>Неправильний формат або значення дати чи часу! Дату необхідно ввести у форматі "%s".</ua>
-      </text>
+        <text id="ErrWrongDateFormat">
+            <en>Wrong date or time format! The date should be input in the format "%s".</en>
+            <de>Falsches Datums- bzw. Zeitsformat! Das Datum muss im Format "%s" eingegeben werden.</de>
+            <ru>Неправильный формат или значение даты или времени! Дату необходимо ввести в формате "%s".</ru>
+            <ua>Неправильний формат або значення дати чи часу! Дату необхідно ввести у форматі "%s".</ua>
+        </text>
 
         <text id="NoForums">
             <en>No forums.</en>
@@ -4483,7 +4483,7 @@
 
         <text id="DeleteLastNAuthorMessages">
             <en>Delete the last %s author's messages</en>
-            <de>Die letzten  %s Nachrichten des Autoren löschen</de>
+            <de>Die letzten %s Nachrichten des Autoren löschen</de>
             <ru>Удалить последние %s сообщений автора</ru>
             <ua>Видалити останні %s повідомлень автора</ua>
         </text>
@@ -6575,7 +6575,7 @@
             <ua>Ваш обліковий запис заблокований на запис в цій темі!</ua>
         </text>
 
-         <text id="ErrIPIsBlocked">
+        <text id="ErrIPIsBlocked">
             <en>Your IP address [%s] has been blocked! If you suppose it is a mistake, please contact the administration of the forum over the menu "Contact" using another IP address or register an account.</en>
             <de>Ihre IP-Adresse [%s] wurde blockiert! Wenn Sie meinen, dass es sich um eine Fehlblockierung handlet, bitte setzten Sie sich mit der Forum-Administration in Verbindung über den Menüpunkt "Kontakt" mit einer anderen IP Adresse oder registrieren Sie sich.</de>
             <ru>Ваш IP-адрес [%s] заблокирован! Если вы считаете блокировку ошибочной, свяжитесь с администрацией форума через пункт меню "Контакт", используя другой IP адрес, или зарегистрируйтесь.</ru>
@@ -7423,7 +7423,8 @@
 
         <text id="InstallMasterAdminComment">
             <en>The system has a built-in account for the Master Administrator 'admin'. This user has full rights in the application and can log in even if there is no valid database connection available. Regular users are stored in the database and can log in only if there is a valid database connection.</en>
-            <de>Die Anwendung hat einen vordefinierten Master-Administrator 'admin'. Dieser Benutzer hat volle Rechte in der anwendung und kann sich im System einloggen, auch wenn keine Datenbankverbindung besteht. Alle sonstigen Benutzer werden in der Datenbank gespeichert, und können sich nur dann einloggen, wenn eine gültige Datenbankverbindung besteht.</de>
+            <de>Die Anwendung hat einen vordefinierten Master-Administrator 'admin'. Dieser Benutzer hat volle Rechte in der anwendung und kann sich im System einloggen, auch wenn keine Datenbankverbindung besteht. Alle sonstigen Benutzer werden in der Datenbank gespeichert, und können sich nur dann einloggen, wenn
+                eine gültige Datenbankverbindung besteht.</de>
             <ru>В системе задан предопределенный мастер-администратор 'admin'. Данный пользователь обладает всеми правами в приложении и может войти в систему, даже
                 если отсутствует соединение с базой данных. Обычные пользователи хранятся в базе данных, поэтому
                 для них вход в систему возможен, только если есть соединение с базой данных.
@@ -8710,7 +8711,8 @@
 
         <text id="MsgEventTopicMergedSubscribers">
             <en>The moderator {author} has merged the topic {source_topic} on the forum {source_forum} into the topic {target_topic} on the forum {target_forum}. The first message of the moved topic is {message}. To receive the notifications, subscribe to the topic {target_topic}.</en>
-            <de>Der Moderator {author} hat das Thema {source_topic} auf dem Forum {source_forum} in das Thema {target_topic} auf dem Forum {target_forum} gemerged. Die erste Nachricht des verschobenen Thema ist {message}. Um die Benachrichtigung zu erhalten, bitte melden Sie sich für die Benachrichtigung im Thema {target_topic} an.</de>
+            <de>Der Moderator {author} hat das Thema {source_topic} auf dem Forum {source_forum} in das Thema {target_topic} auf dem Forum {target_forum} gemerged. Die erste Nachricht des verschobenen Thema ist {message}. Um die Benachrichtigung zu erhalten, bitte melden Sie sich für die Benachrichtigung im Thema
+                {target_topic} an.</de>
             <ru>Модератор {author} объединил тему {source_topic} на форуме {source_forum} с темой {target_topic} на форуме {target_forum}. Первое сообщение перенесенной темы {message}. Для получения уведомлений подпишитесь на тему {target_topic}.</ru>
             <ua>Модератор {author} об'єднав тему {source_topic} на форумі {source_forum} з темою {target_topic} на форумі {target_forum}. Перше повідомлення перенесеної теми {message}. Для отримання повідомлень підпишіться на тему {target_topic}.</ua>
         </text>
@@ -9727,67 +9729,67 @@
 
         <text id="MaintenanceComment">
             <en>The forum is currently under maintenance presumably until%s
-            (time zone: %s).</en>
+                (time zone: %s).</en>
             <de>Das Forum wird momentan gewartet, voraussichtlich bis %s
-            (Zeitzone: %s).</de>
+                (Zeitzone: %s).</de>
             <ru>Форум на обслуживании предположительно до %s
-            (временная зона: %s).</ru>
+                (временная зона: %s).</ru>
             <ua>Форум на обслуговуванні імовірно до %s
-            (часова зона: %s).</ua>
+                (часова зона: %s).</ua>
         </text>
 
         <text id="MaintenanceNotification">
             <en>The forum will be on maintenance presumably
 
-            from %s to %s
-            time zone: %s
+                from %s to %s
+                time zone: %s
 
-            During this period, individual functions or the entire forum may be unavailable!</en>
+                During this period, individual functions or the entire forum may be unavailable!</en>
             <de>Das Forum wird voraussichtlich
 
-            von %s bis %s
-            Zeitzone: %s
+                von %s bis %s
+                Zeitzone: %s
 
-            gewartet. Während dieser Zeit kann es sein, dass einige Funktionen oder das gesamte Forum nicht verfügbar sind!</de>
+                gewartet. Während dieser Zeit kann es sein, dass einige Funktionen oder das gesamte Forum nicht verfügbar sind!</de>
             <ru>Форум будет на техническом обслуживании предположительно
 
-            с %s до %s
-            временная зона: %s
+                с %s до %s
+                временная зона: %s
 
-            В этот период могут быть недоступны отдельные функции или весь форум!</ru>
+                В этот период могут быть недоступны отдельные функции или весь форум!</ru>
             <ua>Форум буде на технічному обслуговуванні імовірно
 
-            з %s до %s
-            часова зона: %s
+                з %s до %s
+                часова зона: %s
 
-            У цей період можуть бути недоступні окремі функції або весь форум!</ua>
+                У цей період можуть бути недоступні окремі функції або весь форум!</ua>
         </text>
 
         <text id="BackupNotification">
             <en>ATTENTION! In the period
 
-              from %s to %s
-              time zone: %s
+                from %s to %s
+                time zone: %s
 
-              backup work is being carried out, so the forum may slow down!</en>
+                backup work is being carried out, so the forum may slow down!</en>
             <de>ACHTUNG! Im Zeitraum
 
-             von %s bis %s
-             Zeitzone: %s
+                von %s bis %s
+                Zeitzone: %s
 
-             werden Backup-Arbeiten durchgeführt, daher kann die Geschwindigkeit des Forums abnehmen!</de>
+                werden Backup-Arbeiten durchgeführt, daher kann die Geschwindigkeit des Forums abnehmen!</de>
             <ru>ВНИМАНИЕ! В период
 
-            с %s до %s
-            временная зона: %s
+                с %s до %s
+                временная зона: %s
 
-            выполняются работы по резервному копированию, поэтому возможно снижение скорости работы форума!</ru>
+                выполняются работы по резервному копированию, поэтому возможно снижение скорости работы форума!</ru>
             <ua>УВАГА! В період
 
-             з %s до %s
-             часова зона: %s
+                з %s до %s
+                часова зона: %s
 
-             виконуються роботи щодо створення резервної копії, тому можливе зниження швидкості роботи форуму!</ua>
+                виконуються роботи щодо створення резервної копії, тому можливе зниження швидкості роботи форуму!</ua>
         </text>
 
         <text id="CreationLoading">
@@ -10477,17 +10479,17 @@
         </text>
 
         <text id="SortAscending">
-          <en>Sort ascending</en>
-          <de>Aufsteigend sortieren</de>
-          <ru>Сортировать по возрастанию</ru>
-          <ua>Сортувати по зростанню</ua>
+            <en>Sort ascending</en>
+            <de>Aufsteigend sortieren</de>
+            <ru>Сортировать по возрастанию</ru>
+            <ua>Сортувати по зростанню</ua>
         </text>
 
         <text id="SortDescending">
-          <en>Sort descending</en>
-          <de>Absteigend sortieren</de>
-          <ru>Сортировать по убыванию</ru>
-          <ua>Сортувати по спадаючій</ua>
+            <en>Sort descending</en>
+            <de>Absteigend sortieren</de>
+            <ru>Сортировать по убыванию</ru>
+            <ua>Сортувати по спадаючій</ua>
         </text>
 
         <text id="Filter">
@@ -10701,17 +10703,17 @@
         </text>
 
         <text id="MsgPostsConvertedToThematic">
-          <en>Messages has been made thematic.</en>
-          <de>Nachrichten wurden tematisch gemacht.</de>
-          <ru>Сообщения сделаны тематическими.</ru>
-          <ua>Повідомлення зроблені тематичними.</ua>
+            <en>Messages has been made thematic.</en>
+            <de>Nachrichten wurden tematisch gemacht.</de>
+            <ru>Сообщения сделаны тематическими.</ru>
+            <ua>Повідомлення зроблені тематичними.</ua>
         </text>
 
         <text id="MsgPostsConvertedToComments">
-          <en>Messages has been made to comments.</en>
-          <de>Nachrichten wurden zu Kommentaren gemacht.</de>
-          <ru>Сообщения сделаны комментариями.</ru>
-          <ua>Повідомлення зроблені коментарями.</ua>
+            <en>Messages has been made to comments.</en>
+            <de>Nachrichten wurden zu Kommentaren gemacht.</de>
+            <ru>Сообщения сделаны комментариями.</ru>
+            <ua>Повідомлення зроблені коментарями.</ua>
         </text>
 
         <text id="MsgEventMessageConvertedToThematic">
@@ -10771,17 +10773,17 @@
         </text>
 
         <text id="MsgPostsConvertedToAdult">
-          <en>Messages has been made 18+.</en>
-          <de>Nachrichten wurden 18+ gemacht.</de>
-          <ru>Сообщения сделаны 18+.</ru>
-          <ua>Повідомлення зроблені 18+.</ua>
+            <en>Messages has been made 18+.</en>
+            <de>Nachrichten wurden 18+ gemacht.</de>
+            <ru>Сообщения сделаны 18+.</ru>
+            <ua>Повідомлення зроблені 18+.</ua>
         </text>
 
         <text id="MsgPostsConvertedToNonAdults">
-          <en>Messages has been made to non 18+.</en>
-          <de>Nachrichten wurden zu nicht 18+ gemacht.</de>
-          <ru>Сообщения сделаны не 18+.</ru>
-          <ua>Повідомлення зроблені не 18+.</ua>
+            <en>Messages has been made to non 18+.</en>
+            <de>Nachrichten wurden zu nicht 18+ gemacht.</de>
+            <ru>Сообщения сделаны не 18+.</ru>
+            <ua>Повідомлення зроблені не 18+.</ua>
         </text>
 
         <text id="MsgEventMessageConvertedToAdult">
@@ -11437,61 +11439,61 @@
             <ua>Запитувати згоду на використання файлів cookie</ua>
         </text>
 
-      <text id="DataConsent">
-          <en>Consent to data processing</en>
-          <de>Einwilligung zur Datenverarbeitung</de>
-          <ru>Согласие на обработку данных</ru>
-          <ua>Згода на обробку даних</ua>
-      </text>
+        <text id="DataConsent">
+            <en>Consent to data processing</en>
+            <de>Einwilligung zur Datenverarbeitung</de>
+            <ru>Согласие на обработку данных</ru>
+            <ua>Згода на обробку даних</ua>
+        </text>
 
-      <text id="StatisticsCollection">
-          <en>Statistics collection</en>
-          <de>Statistikerhebung</de>
-          <ru>Сбор статистики</ru>
-          <ua>Збір статистики</ua>
-      </text>
+        <text id="StatisticsCollection">
+            <en>Statistics collection</en>
+            <de>Statistikerhebung</de>
+            <ru>Сбор статистики</ru>
+            <ua>Збір статистики</ua>
+        </text>
 
-      <text id="Marketing">
-          <en>Marketing</en>
-          <de>Marketing</de>
-          <ru>Маркетинг</ru>
-          <ua>Маркетинг</ua>
-      </text>
+        <text id="Marketing">
+            <en>Marketing</en>
+            <de>Marketing</de>
+            <ru>Маркетинг</ru>
+            <ua>Маркетинг</ua>
+        </text>
 
-      <text id="Personalization">
-          <en>Personalization</en>
-          <de>Personalisierung</de>
-          <ru>Персонализация</ru>
-          <ua>Персоналізація</ua>
-      </text>
+        <text id="Personalization">
+            <en>Personalization</en>
+            <de>Personalisierung</de>
+            <ru>Персонализация</ru>
+            <ua>Персоналізація</ua>
+        </text>
 
-      <text id="AcceptSelected">
-          <en>Accept selected</en>
-          <de>Ausgewählte akzeptieren</de>
-          <ru>Принять выбранные</ru>
-          <ua>Прийняти вибрані</ua>
-      </text>
+        <text id="AcceptSelected">
+            <en>Accept selected</en>
+            <de>Ausgewählte akzeptieren</de>
+            <ru>Принять выбранные</ru>
+            <ua>Прийняти вибрані</ua>
+        </text>
 
-      <text id="AcceptOnlyRequired">
-          <en>Accept only required</en>
-          <de>Nur erforderliche akzeptieren</de>
-          <ru>Принять только необходимые</ru>
-          <ua>Прийняти лише необхідні</ua>
-      </text>
+        <text id="AcceptOnlyRequired">
+            <en>Accept only required</en>
+            <de>Nur erforderliche akzeptieren</de>
+            <ru>Принять только необходимые</ru>
+            <ua>Прийняти лише необхідні</ua>
+        </text>
 
-      <text id="ShowAllReplies">
-          <en>Show all replies</en>
-          <de>Показать все ответы</de>
-          <ru>Показать все ответы</ru>
-          <ua>Показати всі відповіді</ua>
-      </text>
+        <text id="ShowAllReplies">
+            <en>Show all replies</en>
+            <de>Показать все ответы</de>
+            <ru>Показать все ответы</ru>
+            <ua>Показати всі відповіді</ua>
+        </text>
 
-      <text id="ShowDirectReplies">
-          <en>Show direct replies only</en>
-          <de>Nur direkte Antworten anzeigen</de>
-          <ru>Показать только прямые ответы</ru>
-          <ua>Показати лише прямі відповіді</ua>
-      </text>
+        <text id="ShowDirectReplies">
+            <en>Show direct replies only</en>
+            <de>Nur direkte Antworten anzeigen</de>
+            <ru>Показать только прямые ответы</ru>
+            <ua>Показати лише прямі відповіді</ua>
+        </text>
 
         <text id="BrowserCheck">
             <en>Browser check</en>
@@ -11547,6 +11549,27 @@
             <de>Von vorne beginnen</de>
             <ru>Начните заново</ru>
             <ua>Почніть наново</ua>
+        </text>
+
+        <text id="TakeFromClipboard">
+            <en>Take text from clipboard</en>
+            <de>Text aus der Zwischenablage nehmen</de>
+            <ru>Взять текст из буфера обмена</ru>
+            <ua>Взяти текст із буфера обміну</ua>
+        </text>
+
+        <text id="TakeFromClipboardWarning">
+            <en>Programmatic taking of text from the clipboard is prohibited by your browser's policy!</en>
+            <de>Das programmgesteuerte Nehmen von Text aus der Zwischenablage ist durch die Richtlinie Ihres Browsers untersagt!</de>
+            <ru>Программное взятие текста из буфера обмена запрещено политикой вашего браузера!</ru>
+            <ua>Програмне взяття тексту з буфера обміну заборонено політикою вашого браузера!</ua>
+        </text>
+
+        <text id="PastePlainText">
+            <en>Plain text</en>
+            <de>Einfacher Text</de>
+            <ru>Простой текст</ru>
+            <ua>Звичайний текст</ua>
         </text>
 
     </texts>

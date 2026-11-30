@@ -116,6 +116,8 @@ def_js_message("AssignTags");
 def_js_message("tags");
 def_js_message("Favourites");
 
+def_js_message("TakeFromClipboardWarning");
+
 def_js_message("ignored");
 def_js_message("DeleteCurrentAttachment");
 
@@ -506,6 +508,8 @@ img_loading_bar.src = VIEW_PATH + "images/loading-bar.gif";
 
 </div>
 <!-- END: sys_bubblebox -->
+
+<?php require "clipboard_paste_dialog_inc.php"; ?>
 
 <!-- BEGIN: sys_image_preview -->
 

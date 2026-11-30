@@ -263,7 +263,7 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
 
   </div>
 </div>
-<div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center" onclick="return paste_text()" tabindex="-1">&nbsp;</button></div>
+<div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center" onclick="return paste_text(this)" tabindex="-1">&nbsp;</button></div>
 
 <div class="clear_both"></div>
 </td>
@@ -303,6 +303,13 @@ if($fmanager->is_logged_in() && !empty($forum_data["user_posting_as_guest"]) && 
      </td>
      <td>
       <label for="is_adult"><?php echo_html(text("MarkMessageAdult")); ?></label>
+      &nbsp;
+     </td>
+     <td>
+      <input type="checkbox" id="take_from_clipboard" name="take_from_clipboard" tabindex="-1">
+     </td>
+     <td>
+      <label for="take_from_clipboard"><?php echo_html(text("TakeFromClipboard")); ?></label>
      </td>
    </tr>
    </table>

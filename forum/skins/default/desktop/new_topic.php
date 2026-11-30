@@ -1,4 +1,6 @@
+<script src='skins/<?php echo($skin); ?>/js/bbutils.js<?php echo($cache_appendix); ?>'></script>
 <script src='<?php echo($view_path); ?>topic.js<?php echo($cache_appendix); ?>'></script>
+<script src='skins/<?php echo($skin); ?>/js/clipboard.js<?php echo($cache_appendix); ?>'></script>
 <script src='skins/<?php echo($skin); ?>/js/attachment_gallery.js<?php echo($cache_appendix); ?>'></script>
 <script src='skins/<?php echo($skin); ?>/js/attachment_posting.js<?php echo($cache_appendix); ?>'></script>
 <script src='skins/<?php echo($skin); ?>/js/attachment_drag_drop.js<?php echo($cache_appendix); ?>'></script>
@@ -720,22 +722,6 @@ if(!$fmanager->is_logged_in()):
 </td>
 </tr>
 
-<tr>
-<td style="vertical-align: top"></td>
-<td>
- <table class="checkbox_table">
- <tr>
-   <td>
-   <input type="checkbox" id="is_adult" name="is_adult" tabindex="-1"> 
-   </td>
-   <td>
-   <label for="is_adult"><?php echo_html(text("MarkMessageAdult")); ?></label>
-   </td>
- </tr>
- </table>
-</td>
-</tr>
-
 <?php if(empty($is_private)): ?>
 
   <?php 
@@ -1015,7 +1001,7 @@ if(!$fmanager->is_logged_in()):
 
   </div>
 </div>
-<div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center" onclick="return paste_text()" tabindex="-1">&nbsp;</button></div>
+<div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center" onclick="return paste_text(this)" tabindex="-1">&nbsp;</button></div>
 
 <div class="clear_both"></div>
 </td>
@@ -1028,6 +1014,27 @@ if(!$fmanager->is_logged_in()):
     echo($fmanager->build_smile_table());
     ?>
 
+</td>
+</tr>
+
+<tr class="message_area">
+<td colspan="2" style="padding-top: 0px">
+   <table class="checkbox_table">
+   <tr>
+     <td>
+      <input type="checkbox" id="is_adult" name="is_adult" tabindex="-1">
+     </td>
+     <td>
+      <label for="is_adult"><?php echo_html(text("MarkMessageAdult")); ?></label>&nbsp;
+     </td>
+     <td>
+      <input type="checkbox" id="take_from_clipboard" name="take_from_clipboard" tabindex="-1">
+     </td>
+     <td>
+      <label for="take_from_clipboard"><?php echo_html(text("TakeFromClipboard")); ?></label>
+     </td>
+   </tr>
+   </table>
 </td>
 </tr>
 
