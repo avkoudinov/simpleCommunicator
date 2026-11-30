@@ -3002,59 +3002,64 @@ function handle_post_comment_enter(ev)
   }
 }
 
-function insert_tag(codes, codee, poff)
+function insert_tag(codes, codee, poff, clipboardText)
 {
-  if ((poff == null) || (poff == 'undefined')) poff = 0;
-
-  var message = document.getElementById('message');
-  if(!message) return false;
-
-  hide_all_popups();
-
-  message.focus();
-
-  if (document.selection)
-  {
-    // ie & may be opera 8
-    var rng = document.selection.createRange();
-    if(rng.text)
-    {
-      rng.text = codes + rng.text + codee;
+    if (poff == null || poff == 'undefined') {
+        poff = 0;
     }
-    else
-    {
-      rng.text = codes + codee;
-      rng.moveEnd("character", -codee.length + poff);
-    }
-  }
-  else if (message.selectionStart ||
-           message.selectionStart == '0')
-  {
-    // mozilla: intellegent bcodes support
-    var selStart = message.selectionStart;
-    var selEnd = message.selectionEnd;
 
-    var s = message.value;
-    s = s.substring(0, selStart) + codes + s.substring(selStart, selEnd)
-        + codee + s.substring(selEnd, s.length);
-    message.value = s;
+    var message = document.getElementById('message');
 
-    if (selEnd != selStart)
-    {
-      message.setSelectionRange(selStart, selEnd + codes.length + codee.length);
+    if (!message) {
+        return false;
     }
-    else
-    {
-      message.setSelectionRange(selStart + codes.length + poff, selStart + codes.length + poff);
-    }
-  }
-  else
-  {
-    message.value += codes + codee;
-  }
 
-  return false;
-}
+    // An explicitly supplied string completes a clipboard request, even if it is empty.
+    if (
+        typeof clipboardText === 'undefined'
+        && codes
+        && codee
+        && typeof insert_tag_from_clipboard === 'function'
+        && insert_tag_from_clipboard(message, codes, codee, poff)
+    ) {
+        return false;
+    }
+
+    hide_all_popups();
+
+    message.focus();
+
+    if (document.selection) {
+        // Use the text range API in browsers that expose it.
+        var range = document.selection.createRange();
+
+        if (range.text && !clipboardText) {
+            range.text = codes + range.text + codee;
+        } else {
+            range.text = codes + (clipboardText || '') + codee;
+
+            range.moveEnd('character', -codee.length + poff);
+        }
+    } else if (message.selectionStart || message.selectionStart == '0') {
+        var selectionStart = message.selectionStart;
+        var selectionEnd = message.selectionEnd;
+        var value = message.value;
+        var text = clipboardText || value.substring(selectionStart, selectionEnd);
+        message.value = value.substring(0, selectionStart) + codes + text + codee + value.substring(selectionEnd);
+
+        if (selectionEnd != selectionStart && !clipboardText) {
+            message.setSelectionRange(selectionStart, selectionEnd + codes.length + codee.length);
+        } else {
+            var caret = selectionStart + codes.length + (clipboardText ? clipboardText.length : poff);
+
+            message.setSelectionRange(caret, caret);
+        }
+    } else {
+        message.value += codes + (clipboardText || '') + codee;
+    }
+
+    return false;
+} // insert_tag
 
 var vote_ajax = null;
 
@@ -4007,24 +4012,6 @@ function add_new_tag(post)
   
   do_action({ topic_action: "add_new_tag", post: post, new_tag: elm.value });
 } // add_new_tag
-
-function paste_text()
-{
-  if(window.clipboardData)
-  {
-    clipText = window.clipboardData.getData('Text');
-    insert_tag('', clipText, clipText.length);
-    return false;
-  }
-  
-  if(!navigator.clipboard)
-  {
-    document.execCommand('paste');
-    return false;
-  }
-  
-  navigator.clipboard.readText().then(function (clipText) { insert_tag('', clipText, clipText.length); });
-} // paste_text
 
 function check_thematic()
 {

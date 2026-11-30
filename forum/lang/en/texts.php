@@ -1408,19 +1408,19 @@ $GLOBALS['DEF_TEXTS']['en']['PrivacyPolicyShort'] = 'Privacy policy';
 $GLOBALS['DEF_TEXTS']['en']['Maintenance'] = 'Maintenance';
 $GLOBALS['DEF_TEXTS']['en']['MaintenanceLink'] = 'More';
 $GLOBALS['DEF_TEXTS']['en']['MaintenanceComment'] = 'The forum is currently under maintenance presumably until%s
-            (time zone: %s).';
+                (time zone: %s).';
 $GLOBALS['DEF_TEXTS']['en']['MaintenanceNotification'] = 'The forum will be on maintenance presumably
 
-            from %s to %s
-            time zone: %s
+                from %s to %s
+                time zone: %s
 
-            During this period, individual functions or the entire forum may be unavailable!';
+                During this period, individual functions or the entire forum may be unavailable!';
 $GLOBALS['DEF_TEXTS']['en']['BackupNotification'] = 'ATTENTION! In the period
 
-              from %s to %s
-              time zone: %s
+                from %s to %s
+                time zone: %s
 
-              backup work is being carried out, so the forum may slow down!';
+                backup work is being carried out, so the forum may slow down!';
 $GLOBALS['DEF_TEXTS']['en']['CreationLoading'] = 'creation / loading';
 $GLOBALS['DEF_TEXTS']['en']['ErrMessageDoesNotExist'] = 'Message with that ID (%s) does not exist!';
 $GLOBALS['DEF_TEXTS']['en']['EnterPassword'] = 'Enter the password for login';
@@ -1674,4 +1674,7 @@ $GLOBALS['DEF_TEXTS']['en']['BrowserCheckExpired'] = 'The verification link has 
 $GLOBALS['DEF_TEXTS']['en']['BrowserCheckCaptchaEnterText'] = 'Enter the code from the image';
 $GLOBALS['DEF_TEXTS']['en']['BrowserCheckCaptchaError'] = 'The code is incorrect, please try again.';
 $GLOBALS['DEF_TEXTS']['en']['BrowserCheckCaptchaTryAgain'] = 'Start over';
+$GLOBALS['DEF_TEXTS']['en']['TakeFromClipboard'] = 'Take text from clipboard';
+$GLOBALS['DEF_TEXTS']['en']['TakeFromClipboardWarning'] = 'Programmatic taking of text from the clipboard is prohibited by your browser\'s policy!';
+$GLOBALS['DEF_TEXTS']['en']['PastePlainText'] = 'Plain text';
 ?>

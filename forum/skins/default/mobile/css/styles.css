@@ -3885,6 +3885,17 @@ a.user_appeal:hover
   background-color: #DDDDDD;
 }
 
+#clipboard_paste_dialog:focus,
+#clipboard_paste_dialog a:focus
+{
+    outline: none;
+}
+
+#clipboard_paste_dialog a:focus
+{
+    background-color: #dddddd;
+}
+
 .popup_moderator_menu
 {
   color: black;

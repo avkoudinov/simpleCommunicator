@@ -654,7 +654,7 @@ $GLOBALS['DEF_TEXTS']['de']['DeleteAuthorMessagesInTopic'] = 'Die Nachrichten de
 $GLOBALS['DEF_TEXTS']['de']['RestoreAuthorMessagesInTopic'] = 'Die Nachrichten des Autoren in diesem Thema wiederherstellen';
 $GLOBALS['DEF_TEXTS']['de']['DeleteAuthorMessagesInForum'] = 'Die Nachrichten des Autoren in diesem Forum löschen';
 $GLOBALS['DEF_TEXTS']['de']['DeleteAllAuthorMessages'] = 'Alle Nachrichten des Autoren löschen';
-$GLOBALS['DEF_TEXTS']['de']['DeleteLastNAuthorMessages'] = 'Die letzten  %s Nachrichten des Autoren löschen';
+$GLOBALS['DEF_TEXTS']['de']['DeleteLastNAuthorMessages'] = 'Die letzten %s Nachrichten des Autoren löschen';
 $GLOBALS['DEF_TEXTS']['de']['ShowMembersOfIP'] = 'Teilnehmer mit dieser IP-Adresse anzeigen';
 $GLOBALS['DEF_TEXTS']['de']['ShowMembersOfFingerPrint'] = 'Teilnehmer mit diesem Fingerprint anzeigen';
 $GLOBALS['DEF_TEXTS']['de']['ShowAuthorIPs'] = 'IP-Adressen des Autoren anzeigen';
@@ -1079,7 +1079,8 @@ $GLOBALS['DEF_TEXTS']['de']['InstallDeniedComment2'] = 'Wenn Sie nur die Datenba
                 müssen Sie die Konfig-Datei \'include/config_inc.php\' editieren.
             ';
 $GLOBALS['DEF_TEXTS']['de']['InstallDeniedComment3'] = 'Um die Installation neu zu erzwingen, setzen Sie das Administratorkennwort auf den leeren Wert in der Konfig-Datei.';
-$GLOBALS['DEF_TEXTS']['de']['InstallMasterAdminComment'] = 'Die Anwendung hat einen vordefinierten Master-Administrator \'admin\'. Dieser Benutzer hat volle Rechte in der anwendung und kann sich im System einloggen, auch wenn keine Datenbankverbindung besteht. Alle sonstigen Benutzer werden in der Datenbank gespeichert, und können sich nur dann einloggen, wenn eine gültige Datenbankverbindung besteht.';
+$GLOBALS['DEF_TEXTS']['de']['InstallMasterAdminComment'] = 'Die Anwendung hat einen vordefinierten Master-Administrator \'admin\'. Dieser Benutzer hat volle Rechte in der anwendung und kann sich im System einloggen, auch wenn keine Datenbankverbindung besteht. Alle sonstigen Benutzer werden in der Datenbank gespeichert, und können sich nur dann einloggen, wenn
+                eine gültige Datenbankverbindung besteht.';
 $GLOBALS['DEF_TEXTS']['de']['OnlyFound'] = 'nur Gefundene';
 $GLOBALS['DEF_TEXTS']['de']['ErrDBPrefixInvalid'] = 'Präfixname ist ungültig. Nur folgende Zeichen sind erlaubt: a-z, 0-9 und Unterstrich \'_\'!';
 $GLOBALS['DEF_TEXTS']['de']['InstallSuccessComment'] = 'Die Anwendung wurde erfolgreich installiert. Nun könen Sie weitere Einstellungen vornehmen und die Foren amlegen.';
@@ -1262,7 +1263,8 @@ $GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMerged'] = 'Der Moderator {author} hat
 $GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMergedAnonym'] = 'Ihr Thema {source_topic} auf dem Forum {source_forum} wurde in das Thema {target_topic} auf dem Forum {target_forum} verschoben. Die erste Nachricht des verschobenen Thema ist {message}.';
 $GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMergedModerators'] = 'Der Moderator {author} hat das Thema {source_topic}, wo Sie der Moderator waren, auf dem Forum {source_forum} in das Thema {target_topic} auf dem Forum {target_forum} gemerged. Die erste Nachricht des verschobenen Thema ist {message}.';
 $GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMergedModeratorsAnonym'] = 'Das Thema {source_topic}, wo Sie der Moderator waren, auf dem Forum {source_forum} wurde in das Thema {target_topic} auf dem Forum {target_forum} verschoben. Die erste Nachricht des verschobenen Thema ist {message}.';
-$GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMergedSubscribers'] = 'Der Moderator {author} hat das Thema {source_topic} auf dem Forum {source_forum} in das Thema {target_topic} auf dem Forum {target_forum} gemerged. Die erste Nachricht des verschobenen Thema ist {message}. Um die Benachrichtigung zu erhalten, bitte melden Sie sich für die Benachrichtigung im Thema {target_topic} an.';
+$GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMergedSubscribers'] = 'Der Moderator {author} hat das Thema {source_topic} auf dem Forum {source_forum} in das Thema {target_topic} auf dem Forum {target_forum} gemerged. Die erste Nachricht des verschobenen Thema ist {message}. Um die Benachrichtigung zu erhalten, bitte melden Sie sich für die Benachrichtigung im Thema
+                {target_topic} an.';
 $GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMergedSubscribersAnonym'] = 'Das Thema {source_topic} auf dem Forum {source_forum} wurde in das Thema {target_topic} auf dem Forum {target_forum} verschoben. Die erste Nachricht des verschobenen Thema ist {message}. Um die Benachrichtigung zu erhalten, bitte melden Sie sich für die Benachrichtigung im Thema {target_topic} an.';
 $GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMergedTargetSubscribers'] = 'Der Moderator {author} hat das Thema {source_topic} auf dem Forum {source_forum} in das Thema {target_topic} auf dem Forum {target_forum} gemerged. Die erste Nachricht des verschobenen Thema ist {message}.';
 $GLOBALS['DEF_TEXTS']['de']['MsgEventTopicMergedTargetSubscribersAnonym'] = 'Das Thema {source_topic} auf dem Forum {source_forum} wurde in das Thema {target_topic} auf dem Forum {target_forum} verschoben. Die erste Nachricht des verschobenen Thema ist {message}.';
@@ -1408,19 +1410,19 @@ $GLOBALS['DEF_TEXTS']['de']['PrivacyPolicyShort'] = 'Datenschutzbest.';
 $GLOBALS['DEF_TEXTS']['de']['Maintenance'] = 'Wartung';
 $GLOBALS['DEF_TEXTS']['de']['MaintenanceLink'] = 'Mehr Info';
 $GLOBALS['DEF_TEXTS']['de']['MaintenanceComment'] = 'Das Forum wird momentan gewartet, voraussichtlich bis %s
-            (Zeitzone: %s).';
+                (Zeitzone: %s).';
 $GLOBALS['DEF_TEXTS']['de']['MaintenanceNotification'] = 'Das Forum wird voraussichtlich
 
-            von %s bis %s
-            Zeitzone: %s
+                von %s bis %s
+                Zeitzone: %s
 
-            gewartet. Während dieser Zeit kann es sein, dass einige Funktionen oder das gesamte Forum nicht verfügbar sind!';
+                gewartet. Während dieser Zeit kann es sein, dass einige Funktionen oder das gesamte Forum nicht verfügbar sind!';
 $GLOBALS['DEF_TEXTS']['de']['BackupNotification'] = 'ACHTUNG! Im Zeitraum
 
-             von %s bis %s
-             Zeitzone: %s
+                von %s bis %s
+                Zeitzone: %s
 
-             werden Backup-Arbeiten durchgeführt, daher kann die Geschwindigkeit des Forums abnehmen!';
+                werden Backup-Arbeiten durchgeführt, daher kann die Geschwindigkeit des Forums abnehmen!';
 $GLOBALS['DEF_TEXTS']['de']['CreationLoading'] = 'Erstellen / Laden';
 $GLOBALS['DEF_TEXTS']['de']['ErrMessageDoesNotExist'] = 'Nachricht mit dieser ID (%s) existiert nicht!';
 $GLOBALS['DEF_TEXTS']['de']['EnterPassword'] = 'Kennwort zum Einloggen eingeben';
@@ -1674,4 +1676,7 @@ $GLOBALS['DEF_TEXTS']['de']['BrowserCheckExpired'] = 'Der Überprüfungslink ist
 $GLOBALS['DEF_TEXTS']['de']['BrowserCheckCaptchaEnterText'] = 'Geben Sie den Code aus dem Bild ein';
 $GLOBALS['DEF_TEXTS']['de']['BrowserCheckCaptchaError'] = 'Der Code ist falsch, bitte versuchen Sie es erneut.';
 $GLOBALS['DEF_TEXTS']['de']['BrowserCheckCaptchaTryAgain'] = 'Von vorne beginnen';
+$GLOBALS['DEF_TEXTS']['de']['TakeFromClipboard'] = 'Text aus der Zwischenablage nehmen';
+$GLOBALS['DEF_TEXTS']['de']['TakeFromClipboardWarning'] = 'Das programmgesteuerte Nehmen von Text aus der Zwischenablage ist durch die Richtlinie Ihres Browsers untersagt!';
+$GLOBALS['DEF_TEXTS']['de']['PastePlainText'] = 'Einfacher Text';
 ?>
