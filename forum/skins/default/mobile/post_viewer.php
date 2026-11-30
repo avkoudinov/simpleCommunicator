@@ -5,7 +5,8 @@
 }
 </style>
 
-<script src='<?php echo($view_path); ?>topic.js'></script>
+<script src='<?php echo($view_path); ?>topic.js<?php echo($cache_appendix); ?>'></script>
+<script src='skins/<?php echo($skin); ?>/js/clipboard.js<?php echo($cache_appendix); ?>'></script>
 
 <script>
 

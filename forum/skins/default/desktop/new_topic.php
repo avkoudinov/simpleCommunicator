@@ -1,4 +1,6 @@
+<script src='skins/<?php echo($skin); ?>/js/bbutils.js<?php echo($cache_appendix); ?>'></script>
 <script src='<?php echo($view_path); ?>topic.js<?php echo($cache_appendix); ?>'></script>
+<script src='skins/<?php echo($skin); ?>/js/clipboard.js<?php echo($cache_appendix); ?>'></script>
 <script src='skins/<?php echo($skin); ?>/js/attachment_gallery.js<?php echo($cache_appendix); ?>'></script>
 <script src='skins/<?php echo($skin); ?>/js/attachment_posting.js<?php echo($cache_appendix); ?>'></script>
 <script src='skins/<?php echo($skin); ?>/js/attachment_drag_drop.js<?php echo($cache_appendix); ?>'></script>
@@ -69,7 +71,7 @@ function confirm_post(form)
 {
   var poll_elm = document.getElementById('poll');
   if(!poll_elm || !poll_elm.checked) return post_message('post_message');
-  
+
   var mbuttons = [
     {
       caption: msg_Yes,
@@ -157,7 +159,7 @@ function show_hide_poll(chkb)
 
   elms = document.getElementsByClassName('poll_multiselect_area');
   if(!elms.length) return;
-  
+
   for(var i = 0; i < elms.length; i++)
   {
     if(chkb.checked) elms[i].style.display = "table-row";
@@ -251,7 +253,7 @@ function goto_topic(tid, subject)
 
   var goto_url = 'topic.php?fid=<?php echo_html($fid); ?>&tid={tid}&do_write=first_message';
   user_esc_handler();
-  
+
   form.elements['tid'].value = tid;
   form.elements['subject'].value = subject;
   store_unposted_message();
@@ -259,9 +261,9 @@ function goto_topic(tid, subject)
   delay_redirect(goto_url.replace(/{tid}/, tid));
 }
 
-function subject_lookup_handle_enter(eid, ev) 
+function subject_lookup_handle_enter(eid, ev)
 {
-  if(ev.keyCode == 13) 
+  if(ev.keyCode == 13)
   {
     var lst = document.getElementById(eid + "_lookup");
     if (!lst || !lst.value) return true;
@@ -279,10 +281,10 @@ function subject_lookup_apply_selection_if_active(eid)
 
   var option_selector_overlay_active = false;
   option_selector_overlay = document.querySelector(".option_selector_overlay");
-  if (option_selector_overlay && option_selector_overlay.classList.contains("active")) option_selector_overlay_active = true;  
+  if (option_selector_overlay && option_selector_overlay.classList.contains("active")) option_selector_overlay_active = true;
 
   if(document.activeElement != lst && !option_selector_overlay_active) return;
-  
+
   goto_topic(lst.value, Forum.selectedText(lst));
 }
 
@@ -303,7 +305,7 @@ function user_esc_handler() {
     for (var i = elm.length - 1; i >= 0; i--) {
       elm.options[i] = null;
     }
-  }    
+  }
 }
 
 var post_message_ajax = null;
@@ -388,7 +390,7 @@ function post_message(action)
       }
 
       Forum.show_sys_progress_indicator(false);
-      
+
       // We halted the auto save while submission of the post.
       // Post was not submitted, so activate auto save again
       activate_auto_save();
@@ -418,7 +420,7 @@ function post_message(action)
   var formData = new FormData(form);
 
   formData.append('hash', get_protection_hash());
-  formData.append('user_logged', user_logged);  
+  formData.append('user_logged', user_logged);
   formData.append('user_marker', user_marker);
   formData.append(action, "1");
 
@@ -426,12 +428,12 @@ function post_message(action)
   {
     index = i;
     if(index == 1) index = '';
-    
+
     if(attachment_buffer["del_attachment" + index] == 1)
     {
       formData.append("del_attachment" + index, 1);
     }
-    
+
     // if pasted image exists, replace the file field
     if(attachment_buffer["attachment" + index] && formData.delete)
     {
@@ -471,7 +473,7 @@ var config = {
     "<?php echo_js(text("November")); ?>",
     "<?php echo_js(text("December")); ?>"
   ],
-  
+
   weekday_names: [
     "<?php echo_js(text("MondayShort")); ?>",
     "<?php echo_js(text("TuesdayShort")); ?>",
@@ -497,7 +499,7 @@ if($is_private == 2)
 elseif($is_private == 1)
 {
   $url = "new_topic.php?fid=private&receiver=" . xrawurlencode(reqvar("receiver"));
-} 
+}
 else
 {
   $url = "new_topic.php?fid=$fid";
@@ -546,7 +548,7 @@ if(!empty($topics_with_new_count)) $display = "";
 <span class="closed">[<?php echo_html(text("notActivated")); ?>]</span>
 <?php elseif($fmanager->is_logged_in() && empty($_SESSION["approved"])): ?>
 <span class="closed">[<?php echo_html(text("notApproved")); ?>]</span>
-<?php elseif(!empty($_SESSION["blocked"])): 
+<?php elseif(!empty($_SESSION["blocked"])):
 $self_blocked_class = "";
 if(val_or_empty($_SESSION["self_blocked"]) == 1) $self_blocked_class = "self_blocked";
 elseif(val_or_empty($_SESSION["self_blocked"]) == 2) $self_blocked_class = "author_dead";
@@ -705,7 +707,7 @@ if(!$fmanager->is_logged_in()):
 <div style="position: relative">
 <div class="field_lookup_area topic_lookup_area" style="display:none">
   <div class="topics_exists_warning">
-  <?php echo_html(text("TopicsExistWarning")); ?>  
+  <?php echo_html(text("TopicsExistWarning")); ?>
   </div>
   <select id="subject_lookup" size="10"
       data-hide-on-show="appeal_author_selection_area"
@@ -720,25 +722,9 @@ if(!$fmanager->is_logged_in()):
 </td>
 </tr>
 
-<tr>
-<td style="vertical-align: top"></td>
-<td>
- <table class="checkbox_table">
- <tr>
-   <td>
-   <input type="checkbox" id="is_adult" name="is_adult" tabindex="-1"> 
-   </td>
-   <td>
-   <label for="is_adult"><?php echo_html(text("MarkMessageAdult")); ?></label>
-   </td>
- </tr>
- </table>
-</td>
-</tr>
-
 <?php if(empty($is_private)): ?>
 
-  <?php 
+  <?php
   $display_request = "display:none";
   if($fmanager->is_logged_in() && !$fmanager->is_admin() && !$fmanager->is_forum_moderator($fid))
   {
@@ -751,7 +737,7 @@ if(!$fmanager->is_logged_in()):
    <table class="checkbox_table">
    <tr>
      <td>
-     <input type="checkbox" id="request_moderation" name="request_moderation" tabindex="-1"> 
+     <input type="checkbox" id="request_moderation" name="request_moderation" tabindex="-1">
      </td>
      <td>
      <label for="request_moderation"><?php echo_html(text("RequestModeration")); ?></label>
@@ -761,7 +747,7 @@ if(!$fmanager->is_logged_in()):
   </td>
   </tr>
 
-  <?php 
+  <?php
   $display_no_guests = "display:none";
   if($fmanager->is_logged_in() && (empty($forum_data["no_guests"]) || !empty($forum_data["user_posting_as_guest"])))
   {
@@ -774,7 +760,7 @@ if(!$fmanager->is_logged_in()):
    <table class="checkbox_table">
    <tr>
      <td>
-     <input type="checkbox" id="no_guests" name="no_guests" tabindex="-1"> 
+     <input type="checkbox" id="no_guests" name="no_guests" tabindex="-1">
      </td>
      <td>
      <label for="no_guests"><?php echo_html(text("DisallowGuests")); ?></label>
@@ -791,7 +777,7 @@ if(!$fmanager->is_logged_in()):
    <table class="checkbox_table">
    <tr>
      <td>
-     <input type="checkbox" id="publish_delay" name="publish_delay" tabindex="-1"> 
+     <input type="checkbox" id="publish_delay" name="publish_delay" tabindex="-1">
      </td>
      <td>
      <label for="publish_delay"><?php echo_html(text("DelayPublishing")); ?></label>
@@ -808,7 +794,7 @@ if(!$fmanager->is_logged_in()):
    <table class="checkbox_table">
    <tr>
      <td>
-     <input type="checkbox" id="blog" name="blog" tabindex="-1"> 
+     <input type="checkbox" id="blog" name="blog" tabindex="-1">
      </td>
      <td>
      <label for="blog"><?php echo_html(text("CreateBlog")); ?></label>
@@ -825,7 +811,7 @@ if(!$fmanager->is_logged_in()):
    <table class="checkbox_table">
    <tr>
      <td>
-     <input type="checkbox" id="poll" name="poll" onchange="show_hide_poll(this)" tabindex="-1"> 
+     <input type="checkbox" id="poll" name="poll" onchange="show_hide_poll(this)" tabindex="-1">
      </td>
      <td>
      <label for="poll"><?php echo_html(text("CreatePoll")); ?></label>
@@ -833,7 +819,7 @@ if(!$fmanager->is_logged_in()):
    </tr>
    <tr class="poll_multiselect_area" style="display:none">
      <td>
-     <input type="checkbox" id="poll_multiselect" name="poll_multiselect"> 
+     <input type="checkbox" id="poll_multiselect" name="poll_multiselect">
      </td>
      <td>
      <label for="poll_multiselect"><?php echo_html(text("PollMultiselect")); ?></label>
@@ -841,7 +827,7 @@ if(!$fmanager->is_logged_in()):
    </tr>
    <tr class="poll_multiselect_area" style="display:none">
      <td>
-     <input type="checkbox" id="poll_open" name="poll_open"> 
+     <input type="checkbox" id="poll_open" name="poll_open">
      </td>
      <td>
      <label for="poll_open"><?php echo_html(text("OpenPoll")); ?></label><br>
@@ -849,7 +835,7 @@ if(!$fmanager->is_logged_in()):
    </tr>
    <tr class="poll_multiselect_area" style="display:none">
      <td>
-     <input type="checkbox" id="poll_results_delayed" name="poll_results_delayed"> 
+     <input type="checkbox" id="poll_results_delayed" name="poll_results_delayed">
      </td>
      <td>
      <label for="poll_results_delayed"><?php echo_html(text("PollResultsDelayed")); ?></label>
@@ -1014,7 +1000,7 @@ if(!$fmanager->is_logged_in()):
 
   </div>
 </div>
-<div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center" onclick="return paste_text()" tabindex="-1">&nbsp;</button></div>
+<div class="toolbar_button_wrapper"><button class="toolbar_button" type="button" style="background: transparent url('<?php echo($view_path); ?>images/paste.png') no-repeat center center" onclick="return paste_text(this)" tabindex="-1">&nbsp;</button></div>
 
 <div class="clear_both"></div>
 </td>
@@ -1027,6 +1013,27 @@ if(!$fmanager->is_logged_in()):
     echo($fmanager->build_smile_table());
     ?>
 
+</td>
+</tr>
+
+<tr class="message_area">
+<td colspan="2" style="padding-top: 0px">
+   <table class="checkbox_table">
+   <tr>
+     <td>
+      <input type="checkbox" id="is_adult" name="is_adult" tabindex="-1">
+     </td>
+     <td>
+      <label for="is_adult"><?php echo_html(text("MarkMessageAdult")); ?></label>&nbsp;
+     </td>
+     <td>
+      <input type="checkbox" id="take_from_clipboard" name="take_from_clipboard" tabindex="-1">
+     </td>
+     <td>
+      <label for="take_from_clipboard"><?php echo_html(text("TakeFromClipboard")); ?></label>
+     </td>
+   </tr>
+   </table>
 </td>
 </tr>
 
@@ -1083,7 +1090,7 @@ if($fmanager->has_auto_saved_message('')) $visiblty = "visible";
 <table class="aux_table">
 <tr>
 <td>
-<input type="file" multiple="" data-placeholder="<?php echo_html(text("AddAttachment")); ?>" id="attachment" name="attachment"> 
+<input type="file" multiple="" data-placeholder="<?php echo_html(text("AddAttachment")); ?>" id="attachment" name="attachment">
 </td>
 <td>
 <div class="del_attachment_button" id="del_attachment_button" title="<?php echo_html(text("Delete")); ?>" onclick="delete_attachment_file('');"></div>
@@ -1104,7 +1111,7 @@ if($fmanager->has_auto_saved_message('')) $visiblty = "visible";
   <table class="aux_table">
   <tr>
   <td>
-  <input type="file" multiple="" data-placeholder="<?php echo_html(text("AddAttachment")); ?>" id="attachment<?php echo $i; ?>" name="attachment<?php echo $i; ?>"> 
+  <input type="file" multiple="" data-placeholder="<?php echo_html(text("AddAttachment")); ?>" id="attachment<?php echo $i; ?>" name="attachment<?php echo $i; ?>">
   </td>
   <td>
   <div class="del_attachment_button" id="del_attachment_button<?php echo $i; ?>" title="<?php echo_html(text("Delete")); ?>" onclick="delete_attachment_file('<?php echo $i; ?>');"></div>
