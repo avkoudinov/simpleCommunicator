@@ -23,6 +23,17 @@
     />
 
     <property
+    name="show_df_logotype_dedoforum" 
+    type="checkbox"
+    default = "0"
+    
+    ru="Показзывать старый логотип дедофорума"
+    ua="Показати старий логотип дедофоруму"
+    en="Display the old logo of the dedoforum"
+    de="Das alte Logo von Dedoforum anzeigen"
+    />
+
+    <property
     name="pin_the_menu" 
     type="checkbox"
     default = "0"
